@@ -1,4 +1,6 @@
 /* Optional and CSS only. Keep generic selectors narrow and leave page structure alone. */
+div.fixed.right-2.bottom-2:has(> div > iframe[src^="https://jp.medialhot.shop/s1/"]),
+iframe[src^="https://jp.medialhot.shop/s1/"],
 ins.adsbygoogle,
 .adsbygoogle-noablate,
 [id^="div-gpt-ad-"],

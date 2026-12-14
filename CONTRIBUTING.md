@@ -27,6 +27,8 @@ Before a release, click the real toolbar icon on an ordinary website. Check the 
 
 Download a fresh [EasyList snapshot](https://easylist.to/easylist/easylist.txt), inspect its version, commit and license, then replace `sources/easylist.txt` without normalizing line endings. Run `npm run build`, review the changed counts and exceptions, run `npm run verify` and `npm run test:store`, and commit the snapshot and generated JSON together. Regenerate screenshots if the visible date changes.
 
+Keep site-specific additions in `extension/rules/local.json` separate from the generated snapshot. Use the narrowest resource and URL scope and include a positive match and negative controls.
+
 The compiler skips unsupported syntax, including popup-only rules, scripts, regular expressions, rewrites and cosmetic filters. It groups domains only when their actions and remaining conditions match. Review new syntax before adding support. The [EasyList terms](https://easylist.to/pages/licence.html) apply to the source snapshot and adapted rules.
 
 ## Package a release

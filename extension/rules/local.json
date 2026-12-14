@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "|https://jp.medialhot.shop/s1/",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": ["sub_frame"]
+    }
+  }
+]

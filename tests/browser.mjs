@@ -20,6 +20,9 @@ const server = createServer((req, res) => {
   res.setHeader("Content-Type", "text/html");
   if (path === "/frame") return res.end('<script src="'+ad+'/frame.js"></script>');
   res.end('<!doctype html><title>News</title><h1>Story</h1><div class="ad-slot">Ad space</div>' +
+    // srcdoc renders inline. The CSS fixture must never call an external ad server.
+    '<div class="fixed right-2 bottom-2" id="floating"><div><iframe srcdoc="" src="https://jp.medialhot.shop/s1/example?cv1=demo"></iframe></div><button>Close</button></div>' +
+    '<div class="fixed right-2 bottom-2" id="ordinary"><div><iframe srcdoc="" src="https://jp.medialhot.shop/help"></iframe></div><button>Help</button></div>' +
     '<p class="address">Ordinary content</p><script src="/normal.js"></script>' +
     '<script src="'+ad+'/sponsor.js"></script><iframe src="http://frame.test:'+port+'/frame"></iframe>');
 });
@@ -46,6 +49,9 @@ async function check(context, worker, cleanup = false) {
     assert.equal(await page.evaluate(() => window.good), true);
     assert.equal(await page.locator(".address").isVisible(), true);
     assert.equal(await page.locator(".ad-slot").isVisible(), !cleanup || paused, "space visibility on " + host);
+    assert.equal(await page.locator("#floating button").isVisible(), !cleanup || paused);
+    assert.equal(await page.locator("#ordinary button").isVisible(), true);
+    assert.equal(await page.locator("#ordinary iframe").isVisible(), true);
     for (const path of ["/sponsor.js","/frame.js"]) {
       assert.equal(hits.filter(x => x === path).length, expected, host+" "+path+" "+JSON.stringify(hits));
       if (!paused) assert.ok(blocked.some(([u,e]) => u.endsWith(path) && e.includes("ERR_BLOCKED_BY_CLIENT")),JSON.stringify(blocked));
@@ -53,9 +59,16 @@ async function check(context, worker, cleanup = false) {
     console.log("PASS", host, paused ? "allowed" : "blocked both scripts", cleanup ? "with cleanup" : "without cleanup");
   }
 
-  assert.deepEqual(await worker.evaluate(() => chrome.declarativeNetRequest.getEnabledRulesets()), ["easylist"]);
+  assert.deepEqual(await worker.evaluate(async () => (await chrome.declarativeNetRequest.getEnabledRulesets()).sort()), ["easylist","local"]);
   if (!cleanup) {
+    const adFrame = "https://jp.medialhot.shop/s1/example?cv1=demo&cv2=demo";
     const probes = [
+      [adFrame,"sub_frame","block"],
+      [adFrame,"main_frame",null],
+      [adFrame,"image",null],
+      ["https://jp.medialhot.shop/help","sub_frame",null],
+      ["https://jp.medialhot.shop.elsewhere.test/s1/example","sub_frame",null],
+      ["https://other.test/?target="+adFrame,"sub_frame",null],
       ["https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js","script","block"],
       ["https://securepubads.g.doubleclick.net/tag/js/gpt.js","script","block"],
       ["https://www.googletagservices.com/tag/js/gpt.js","script","block"],
@@ -66,11 +79,17 @@ async function check(context, worker, cleanup = false) {
       ["https://example.com/static/logo.svg","image",null],
       ["https://news.test/search?q=pagead2.googlesyndication.com","xmlhttprequest",null]
     ];
-    const rules = await worker.evaluate(async () => (await fetch("rules/easylist.json")).json());
+    const rules = await worker.evaluate(async () => {
+      const result = {};
+      for (const {id,path} of chrome.runtime.getManifest().declarative_net_request.rule_resources) {
+        result[id] = Object.fromEntries((await (await fetch(path)).json()).map(rule => [rule.id,rule.action.type]));
+      }
+      return result;
+    });
     for (const [target,type,expected,initiator="https://news.test"] of probes) {
       const matches = await worker.evaluate(async request =>
         (await chrome.declarativeNetRequest.testMatchOutcome(request)).matchedRules, {url:target,type,initiator});
-      const found = matches.map(match => rules[match.ruleId-1].action.type);
+      const found = matches.map(match => rules[match.rulesetId][match.ruleId]);
       assert.deepEqual(found, expected ? [expected] : [], target+" from "+initiator);
     }
     console.log("PASS", probes.length, "Chrome rule probes");

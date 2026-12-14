@@ -6,7 +6,7 @@ This is a preparation guide. Check off external steps only after they happen. Us
 
 - [ ] Finish the manual toolbar, permissions and publisher-site checks in [Contributing](../CONTRIBUTING.md).
 - [ ] Run `./package.sh` and `npm run test:store`. Compare the candidate with the release checksum. Rebuild and recheck if the tested files change.
-- [ ] Inspect the release files. For v1.0.0 use `output/release/clearview-adblock-v1.0.0.zip` for both the store and GitHub Releases. The root contains `manifest.json`. The nested portable ZIP is for unpacked installation only.
+- [ ] Inspect the release files. For v1.0.1 use `output/release/clearview-adblock-v1.0.1.zip` for both the store and GitHub Releases. The root contains `manifest.json`. The nested portable ZIP is for unpacked installation only.
 
 ## 2. Make the open source project available
 
@@ -18,7 +18,7 @@ Suggested topics are `adblock`, `browser-extension`, `chrome-extension`, `easyli
 
 - [ ] Push the reviewed commit. Confirm the automated checks pass. Check the README demo and links in a signed-out browser.
 - [ ] Verify that all three proposed URLs below open publicly. Update every reference if the owner or repository name changes.
-- [ ] Draft a GitHub release tagged `v1.0.0` at the verified commit with [release notes](RELEASE.md), the versioned ZIP and its SHA-256 file.
+- [ ] Draft a GitHub release tagged `v1.0.1` at the verified commit with [release notes](RELEASE.md), the versioned ZIP and its SHA-256 file.
 
 ## 3. Chrome Web Store listing
 

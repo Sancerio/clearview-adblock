@@ -18,16 +18,19 @@ test("the snapshot exactly reproduces the shipped rules and metadata", () => {
 });
 
 test("all filter actions stay below user pauses and leave main pages alone", () => {
-  const rules = JSON.parse(readFileSync("extension/rules/easylist.json"));
-  for (const { id, condition, action, priority } of rules) {
-    assert.equal(id, rules[id - 1].id);
-    assert.ok(["allow", "block"].includes(action.type));
-    assert.ok(condition.excludedResourceTypes?.includes("main_frame") ||
-      (condition.resourceTypes?.length && !condition.resourceTypes.includes("main_frame")));
-    assert.ok(priority < pauseRule(["news.test"]).priority);
-    assert.ok(condition.urlFilter || condition.requestDomains?.length);
+  const { rule_resources } = JSON.parse(readFileSync("extension/manifest.json")).declarative_net_request;
+  for (const {path} of rule_resources) {
+    const rules = JSON.parse(readFileSync("extension/" + path));
+    for (const { id, condition, action, priority } of rules) {
+      assert.equal(id, rules[id - 1].id);
+      assert.ok(["allow", "block"].includes(action.type));
+      assert.ok(condition.excludedResourceTypes?.includes("main_frame") ||
+        (condition.resourceTypes?.length && !condition.resourceTypes.includes("main_frame")));
+      assert.ok(priority < pauseRule(["news.test"]).priority);
+      assert.ok(condition.urlFilter || condition.requestDomains?.length);
+    }
+    assert.equal(new Set(rules.map(r => r.id)).size, rules.length);
   }
-  assert.equal(new Set(rules.map(r => r.id)).size, rules.length);
 });
 
 test("party, domain, type and exception restrictions survive conversion", () => {

@@ -1,12 +1,13 @@
-# Clearview Ad Blocker v1.0.0
+# Clearview Ad Blocker v1.0.1
 
-- Block matching ad requests with a bundled EasyList snapshot.
+- Block embedded ad frames under the specific ad-serving path on jp.medialhot.shop. Other paths and top-level visits remain available.
+- Hide their floating container and close button when **Hide ad spaces** is on.
 - Pause or resume on individual sites, including subdomains.
 - Optionally hide leftover ad spaces with a local stylesheet.
 
 ## Installation
 
-Requires Chrome 145 or later. To install manually, unzip `clearview-adblock-v1.0.0.zip`. Open `chrome://extensions`, enable Developer mode, select Load unpacked and choose the extracted folder containing `manifest.json`. Pin Clearview and reload open web pages.
+Requires Chrome 145 or later. To install manually, unzip `clearview-adblock-v1.0.1.zip`. Open `chrome://extensions`, enable Developer mode, select Load unpacked and choose the extracted folder containing `manifest.json`. Pin Clearview and reload open web pages.
 
 ## Verification
 

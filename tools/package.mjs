@@ -17,7 +17,7 @@ assert.ok(manifest.name.length <= 75 && manifest.description.length <= 132);
 assert.ok(!manifest.key && !manifest.update_url);
 const files = [
   "NOTICE.txt", "manifest.json", "hills.svg", "popup.html", "popup.css", "popup.js",
-  "sites.js", "spaces.css", "worker.js", "rules/easylist.json", "rules/summary.json",
+  "sites.js", "spaces.css", "worker.js", "rules/easylist.json", "rules/local.json", "rules/summary.json",
   "icons/16.png", "icons/32.png", "icons/48.png", "icons/128.png"
 ].sort();
 const actual = readdirSync("extension", { recursive:true }).filter(name =>
