@@ -1,0 +1,25 @@
+/* Optional and CSS only. Keep generic selectors narrow and leave page structure alone. */
+ins.adsbygoogle,
+.adsbygoogle-noablate,
+[id^="div-gpt-ad-"],
+[id^="google_ads_iframe_"],
+iframe[src*="://googleads.g.doubleclick.net/"],
+iframe[src*="://tpc.googlesyndication.com/"],
+[data-ad-slot][data-ad-client],
+[data-ad-unit-path],
+[data-google-query-id][id*="gpt"],
+.ad-slot,
+.ad-container,
+.ad-placeholder,
+.advertisement,
+.advertisement-container,
+.advertisement-wrapper,
+.advertising-banner,
+.banner-ad,
+.sidebar-ad,
+.display-ad,
+.ad-leaderboard,
+#taboola-below-article-thumbnails,
+.OUTBRAIN[data-widget-id] {
+  display: none !important;
+}

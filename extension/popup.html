@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearview Ad Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body data-state="loading">
+  <header>
+    <img alt="" width="28" height="28" src="icons/48.png">
+    <strong>Clearview</strong>
+    <span class="local"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>On device</span>
+  </header>
+  <main>
+    <section class="scene" aria-live="polite">
+      <h1 id="status">Checking…</h1>
+      <p id="site" dir="ltr"></p>
+      <button id="toggle" disabled>
+        <svg id="pauseIcon" viewBox="0 0 20 20"><path d="M7 5v10m6-10v10" stroke-width="3.4"/></svg>
+        <svg id="resumeIcon" viewBox="0 0 20 20" hidden><path d="M6 4l9 6-9 6z" fill="currentColor"/></svg>
+        <span id="action">Pause on this site</span>
+      </button>
+    </section>
+    <p id="scope" hidden></p>
+    <div id="notice" role="status" hidden>
+      <span>Reload to update this page.</span>
+      <button id="reload">Reload</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="row">
+      <svg viewBox="0 0 24 24"><path d="M10 4c0 6-2 8-8 8 6 0 8 2 8 8 0-6 2-8 8-8-6 0-8-2-8-8Zm9-2v6m-3-3h6m-3 12v4m-2-2h4"/></svg>
+      <div>
+        <label id="cleanupLabel" for="cleanup">Hide ad spaces</label>
+        <p id="cleanupHint">Needs website access</p>
+      </div>
+      <button id="cleanup" role="switch" aria-checked="false" aria-labelledby="cleanupLabel" aria-describedby="cleanupHint" disabled></button>
+    </div>
+    <details id="exceptions">
+      <summary class="row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9v6m5-6v6"/></svg>
+        <span>Paused sites</span>
+        <span id="count">0</span>
+        <svg class="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+      </summary>
+      <p class="hint" id="empty">No sites are paused.</p>
+      <ul id="sites"></ul>
+    </details>
+  </main>
+  <footer>
+    <details>
+      <summary><span id="source">EasyList</span><span id="date"></span>
+        <svg class="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+      </summary>
+      <p id="stats"></p>
+      <p>Filters are bundled locally. Site pauses include subdomains. Hiding ad spaces needs website access and uses only CSS.</p>
+      <a href="NOTICE.txt" target="_blank" rel="noopener">Filter credits and license</a>
+    </details>
+  </footer>
+</body>
+</html>

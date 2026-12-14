@@ -1,0 +1,73 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --ink: #173c35;
+  --sub: #526963;
+  --line: #dfe8e3;
+  --bg: #fcfdf9;
+  --accent: #146351;
+  --wash: #e4f3e9;
+  --warn: #9d3716;
+  font: 14px/1.4 system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+body { margin: 0; width: 360px; padding: 0 16px; max-height: 590px; overflow-y: auto }
+header, .local, .row, button, summary, li, #notice { display: flex; align-items: center }
+header { gap: 8px; padding: 17px 3px 15px }
+strong { letter-spacing: -.8px; font-size: 19px; font-weight: 730 }
+.local { margin-left: auto; gap: 4px; font-size: 12px; color: var(--sub) }
+svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+.local svg { width: 15px; height: 15px }
+p, ul, h1 { margin: 0 }
+button, summary, a, label { cursor: pointer }
+button { background: none; font: inherit; border: 0; padding: 0; color: var(--accent); font-weight: 650 }
+button:disabled { cursor: default; opacity: .55 }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #3085d3; outline-offset: 3px }
+.scene {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: 22px 19px;
+  min-height: 168px;
+  color: #103d36;
+  border-radius: 19px;
+}
+.scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #d6f4e6 url("hills.svg") center / cover }
+body[data-state="paused"] .scene::before { filter: sepia(.62) saturate(1.35) }
+body[data-state="unavailable"] .scene::before, body[data-state="loading"] .scene::before { filter: grayscale(.7) }
+h1 { font-size: 26px; font-weight: 710; letter-spacing: -1px; line-height: 1.2 }
+#site { font-size: 14px; max-width: 215px; color: #234a42; font-weight: 500; margin-top: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+#toggle { margin-top: 26px; gap: 6px; background: #103d36; color: #fff; font-size: 13px; min-height: 38px; padding: 9px 16px 9px 12px; border-radius: 24px }
+#toggle:hover { background: #1c574c }
+#toggle svg { width: 18px; height: 18px }
+#scope, #error { padding: 9px 4px 0; font-size: 12px; color: var(--sub); overflow-wrap: anywhere }
+#error { color: var(--warn) }
+#notice { background: var(--wash); padding: 10px 12px; margin: 10px 0 0; border-radius: 10px; font-size: 13px; justify-content: space-between }
+.row { gap: 13px; padding: 15px 4px; min-height: 56px; font-weight: 590; font-size: 14px }
+div.row { border-bottom: 1px solid var(--line); padding-top: 18px }
+.hint, .row p, footer { color: var(--sub); font-weight: 400; font-size: 12px }
+.row p { margin-top: 1px }
+#cleanup { margin-left: auto; width: 39px; height: 23px; border-radius: 20px; background: #86948e; padding: 3px; flex: none }
+#cleanup::after { content: ""; width: 17px; height: 17px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #1234 }
+#cleanup[aria-checked="true"] { background: #15705b; justify-content: end }
+summary::-webkit-details-marker { display: none }
+summary { list-style: none }
+summary:hover, a, li button:hover { color: var(--accent) }
+#count { margin-left: auto; font-size: 12px; background: var(--wash); padding: 1px 8px; border-radius: 10px }
+.chevron { width: 17px; height: 17px }
+details[open] > summary .chevron { transform: rotate(180deg) }
+.hint { padding: 0 4px 10px }
+ul { list-style: none; padding: 0 4px; max-height: 135px; overflow-y: auto }
+li { gap: 12px; justify-content: space-between; font-size: 13px; padding: 0 0 12px; overflow-wrap: anywhere }
+footer { border-top: 1px solid var(--line); padding: 0 4px }
+footer summary { gap: 8px; padding: 13px 0 }
+#source { font-weight: 620 }
+#date { margin-left: auto; font-variant-numeric: tabular-nums }
+footer p { margin-bottom: 6px }
+footer a { display: inline-block; padding: 2px 0 14px }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #122420; --ink: #eff9ef; --line: #314740; --sub: #b0c5bb; --accent: #94e1c0; --wash: #26463e; --warn: #ffb48e }
+  #cleanup[aria-checked="true"] { background: #249071 }
+}

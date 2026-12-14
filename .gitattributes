@@ -1,0 +1,6 @@
+* text=auto eol=lf
+sources/easylist.txt -text
+*.png binary
+*.gif binary
+
+sources/easylist.txt -whitespace

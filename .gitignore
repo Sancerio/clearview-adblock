@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+extension/_metadata/
+output/
+*.zip
+*.crx
+*.pem
+*.key
+.env
+.env.*
+*.log

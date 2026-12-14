@@ -1,0 +1,12 @@
+Clearview uses a modified selection of EasyList by The EasyList authors (https://easylist.to/).
+Source: https://easylist.to/easylist/easylist.txt
+The bundled EasyList snapshot and the derived rules/easylist.json are licensed under
+Creative Commons Attribution-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+https://easylist.to/pages/licence.html
+
+Changes: selected supported network blocks and exceptions, excluded top-level
+navigations, grouped equivalent domain filters and converted to Chrome
+declarativeNetRequest format. See rules/summary.json for the revision and counts.
+The source snapshot and converter are in the parent project's sources/ and tools/.
+No affiliation with or endorsement by EasyList is implied.

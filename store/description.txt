@@ -1,0 +1,30 @@
+Clearview blocks ad requests in Chrome using filters stored on your device. Open the toolbar popup to check the current site, pause blocking for a favorite publisher, or restore it when you’re ready.
+
+What you can do
+
+• Block ad requests automatically with built-in filters from EasyList.
+• See Chrome’s count of filtering actions on the toolbar.
+• Pause blocking on one site and its subdomains. Other sites keep their own settings.
+• Manage paused sites in one place, even if you no longer have those tabs open.
+• Optionally hide common ad spaces left behind after a page loads.
+
+How to use it
+
+1. Add Clearview to Chrome and pin it from the Extensions menu.
+2. Reload pages you already had open. Blocking starts automatically.
+3. If a site stops working, choose Pause on this site, then reload. Choose Resume blocking to turn filtering back on.
+
+Privacy and access
+
+When you open Clearview, the popup uses the current tab’s URL to identify the site. Chrome stores the hostnames you pause in local extension rules. Clearview keeps no browsing log and sends no browsing information to the developer. No account or analytics.
+
+Hide ad spaces is off by default. If you turn it on, Chrome asks for website access so a bundled stylesheet can hide common ad containers. Turn it off to remove that optional access. Network filtering works independently.
+
+What to expect
+
+Clearview uses a subset of EasyList. Some sponsored posts and ads embedded in video streams can still appear. Filter updates arrive with new extension versions. Requires Chrome 145 or later.
+
+Source code and support
+
+https://github.com/Sancerio/clearview-adblock
+https://github.com/Sancerio/clearview-adblock/issues

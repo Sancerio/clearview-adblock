@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "145",
+  "name": "Clearview Ad Blocker",
+  "short_name": "Clearview",
+  "version": "1.0.0",
+  "description": "Block ad requests with local filters. Pause for individual sites and optionally hide leftover ad spaces.",
+  "permissions": ["activeTab", "declarativeNetRequest", "scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "Clearview Ad Blocker",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "easylist", "enabled": true, "path": "rules/easylist.json" }]
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none';"
+  }
+}
