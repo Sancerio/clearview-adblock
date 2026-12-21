@@ -5,7 +5,9 @@
 [![Chrome 145+](https://img.shields.io/badge/Chrome-145%2B-155E53)](INSTALL.md)
 
 <!-- store:start -->
-> **[Install from source](#installation)** · [Privacy policy](PRIVACY.md)
+[![Chrome Web Store version](https://img.shields.io/chrome-web-store/v/ilafhmbokmfnccmbhmiaelgjamngcgen)](https://chromewebstore.google.com/detail/ilafhmbokmfnccmbhmiaelgjamngcgen)
+
+> **[Add Clearview to Chrome →](https://chromewebstore.google.com/detail/ilafhmbokmfnccmbhmiaelgjamngcgen)** · [Privacy policy](PRIVACY.md)
 <!-- store:end -->
 
 Clearview blocks ad requests in Chrome using filters stored on your device. Pause it on a site you want to support, then turn it back on from the same popup. No account or tracking.
@@ -14,14 +16,18 @@ Clearview blocks ad requests in Chrome using filters stored on your device. Paus
 
 ## Features
 
-- **Block ad requests.** Chrome checks network requests against bundled [EasyList](https://easylist.to/) filters. The toolbar badge shows Chrome’s action count for the page. One ad can make several requests.
+- **Block ad requests.** Chrome checks requests against bundled [EasyList](https://easylist.to/) filters. Additional rules recognize recurring ad frames even when their domains change. The toolbar badge counts filtering actions. One ad can make several requests.
 - **Pause on one site.** Allow ads on a site while keeping blocking active elsewhere. Open **Paused sites** to resume blocking without visiting that site again.
 - **Hide ad spaces.** Optionally hide common gaps that remain after ads are blocked. This uses a local stylesheet and requires website access.
 - **Keep browsing private.** Clearview has no analytics or backend. It keeps the hostnames you pause in local Chrome rules. Read the [privacy policy](PRIVACY.md).
 
 ## Installation
 
-Requires Chrome 145 or later. The unpacked extension runs without Node.js.
+Requires Chrome 145 or later. [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/ilafhmbokmfnccmbhmiaelgjamngcgen) to receive updates automatically. Pin Clearview and reload any pages that were already open.
+
+### Install from source
+
+The unpacked extension runs without Node.js.
 
 1. Download and extract the source ZIP from **Code → Download ZIP**, or clone this repository.
 2. Open `chrome://extensions`, enable **Developer mode**, then select **Load unpacked**.
@@ -42,7 +48,9 @@ Choose **Resume blocking** and reload to restore filtering. To remove optional w
 
 ## What to expect
 
-Clearview does not block top-level navigation. It supports a subset of EasyList network rules and compatibility exceptions. Some sponsored posts, ads served with video, and first-party ads still appear. Hide ad spaces can miss empty containers or hide a mislabeled element. The [filter snapshot](extension/rules/summary.json) changes with extension releases.
+Clearview leaves top-level navigation alone. It supports a subset of EasyList network rules and compatibility exceptions. Some sponsored posts, ads served with video, and first-party ads still appear. The [filter snapshot](extension/rules/summary.json) changes with extension releases.
+
+When Chrome blocks an ad frame, the page can still contain the frame’s HTML and reserve space for it. Turn on **Hide ad spaces** once and reload to collapse recognized slots. Cleanup can miss empty containers or hide a mislabeled element. Clearview never treats the size of a video or a frame alone as evidence of an ad.
 
 ## Development
 

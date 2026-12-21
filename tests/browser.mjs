@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { once } from "node:events";
 import { mkdirSync } from "node:fs";
 import { isolated } from "./isolated.mjs";
+import { checkFrameLayout, checkFrameRequests, frameProbes } from "./frames.mjs";
 
 const output = process.env.CLEARVIEW_CAPTURE === "1" ? "output/capture" : "output/playwright";
 mkdirSync(output, { recursive: true });
@@ -52,17 +53,20 @@ async function check(context, worker, cleanup = false) {
     assert.equal(await page.locator("#floating button").isVisible(), !cleanup || paused);
     assert.equal(await page.locator("#ordinary button").isVisible(), true);
     assert.equal(await page.locator("#ordinary iframe").isVisible(), true);
+    await checkFrameLayout(page, cleanup && !paused);
+    await checkFrameRequests(page, paused);
     for (const path of ["/sponsor.js","/frame.js"]) {
       assert.equal(hits.filter(x => x === path).length, expected, host+" "+path+" "+JSON.stringify(hits));
       if (!paused) assert.ok(blocked.some(([u,e]) => u.endsWith(path) && e.includes("ERR_BLOCKED_BY_CLIENT")),JSON.stringify(blocked));
     }
-    console.log("PASS", host, paused ? "allowed" : "blocked both scripts", cleanup ? "with cleanup" : "without cleanup");
+    console.log("PASS", host, paused ? "allowed" : "blocked scripts and frames", cleanup ? "with cleanup" : "without cleanup");
   }
 
   assert.deepEqual(await worker.evaluate(async () => (await chrome.declarativeNetRequest.getEnabledRulesets()).sort()), ["easylist","local"]);
   if (!cleanup) {
     const adFrame = "https://jp.medialhot.shop/s1/example?cv1=demo&cv2=demo";
     const probes = [
+      ...frameProbes,
       [adFrame,"sub_frame","block"],
       [adFrame,"main_frame",null],
       [adFrame,"image",null],
@@ -82,7 +86,15 @@ async function check(context, worker, cleanup = false) {
     const rules = await worker.evaluate(async () => {
       const result = {};
       for (const {id,path} of chrome.runtime.getManifest().declarative_net_request.rule_resources) {
-        result[id] = Object.fromEntries((await (await fetch(path)).json()).map(rule => [rule.id,rule.action.type]));
+        const entries = await (await fetch(path)).json();
+        for (const {id:ruleId, condition} of entries) {
+          if (!condition.regexFilter) continue;
+          const support = await chrome.declarativeNetRequest.isRegexSupported({
+            regex: condition.regexFilter, isCaseSensitive: condition.isUrlFilterCaseSensitive
+          });
+          if (!support.isSupported) throw new Error(id + " rule " + ruleId + " unsupported: " + support.reason);
+        }
+        result[id] = Object.fromEntries(entries.map(rule => [rule.id,rule.action.type]));
       }
       return result;
     });

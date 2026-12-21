@@ -14,6 +14,7 @@ Use Node.js 22.12+ and npm on macOS or Linux with `zip`, `unzip` and `ps`. Run `
 | --- | --- |
 | `npm test` | Check filter conversion, provenance, pause coverage and permissions. |
 | `npm run build` | Compile the checked-in EasyList snapshot into Chrome network rules. |
+| `npm run release:prepare` | Fetch and validate EasyList, rebuild the rules, verify the packages and run the store browser tests. |
 | `npm run verify` | Run unit checks, produce both ZIPs and validate store artwork. |
 | `npm run test:browser` | Exercise the unpacked source against a loopback server. |
 | `npm run test:store` | Package, extract and run the browser suite against the upload ZIP. |
@@ -25,9 +26,11 @@ Before a release, click the real toolbar icon on an ordinary website. Check the 
 
 ## Update filters
 
-Download a fresh [EasyList snapshot](https://easylist.to/easylist/easylist.txt), inspect its version, commit and license, then replace `sources/easylist.txt` without normalizing line endings. Run `npm run build`, review the changed counts and exceptions, run `npm run verify` and `npm run test:store`, and commit the snapshot and generated JSON together. Regenerate screenshots if the visible date changes.
+Use `npm run release:prepare` when preparing a new release. This maintainer command downloads the [EasyList snapshot](https://easylist.to/easylist/easylist.txt) over HTTPS and checks the previous digest, version, commit format, license, list boundaries and rule counts before replacing files. It stops on suspicious changes. Review the diff and exceptions, then commit the snapshot and generated JSON together. Regenerate screenshots if the visible date changes. Rebuilding a reviewed revision with `npm run build` or `./package.sh` stays offline.
 
-Keep site-specific additions in `extension/rules/local.json` separate from the generated snapshot. Use the narrowest resource and URL scope and include a positive match and negative controls.
+Keep original rules in `extension/rules/local.json` separate from the generated snapshot. Include positive and negative cases in `tests/frames.mjs` using invented domains and IDs. Keep new patterns limited to third-party frames and below the priority of both compatibility exceptions and site pauses.
+
+The display rule checks the host, the exact `/s1/` path and a UUID-shaped identifier, including the version and variant. Its final hex segment has a minimum length to fit Chrome’s compiled regex limit. The two widget rules require a versioned campaign widget and two distinct query keys in either order. Chrome validates the compiled size of each pattern during browser tests. The optional CSS separately checks the frame and its surrounding markup. Test late insertion, unrelated embeds and mixed-content containers whenever changing it.
 
 The compiler skips unsupported syntax, including popup-only rules, scripts, regular expressions, rewrites and cosmetic filters. It groups domains only when their actions and remaining conditions match. Review new syntax before adding support. The [EasyList terms](https://easylist.to/pages/licence.html) apply to the source snapshot and adapted rules.
 

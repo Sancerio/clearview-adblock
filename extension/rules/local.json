@@ -8,5 +8,38 @@
       "isUrlFilterCaseSensitive": true,
       "resourceTypes": ["sub_frame"]
     }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^https?://([a-z]{1,2}\\.[a-z0-9-]+\\.shop|s\\.[a-z0-9.-]+)/s1/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{3,}/?([?#]|$)",
+      "isUrlFilterCaseSensitive": true,
+      "domainType": "thirdParty",
+      "resourceTypes": ["sub_frame"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^https?://creative\\.[a-z0-9.-]+/widgets/v[0-9]+/Universal\\?([^&#]*&)*campaignId=[^&#]+&([^&#]*&)*targetDomain=[^&#]+",
+      "isUrlFilterCaseSensitive": true,
+      "domainType": "thirdParty",
+      "resourceTypes": ["sub_frame"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^https?://creative\\.[a-z0-9.-]+/widgets/v[0-9]+/Universal\\?([^&#]*&)*targetDomain=[^&#]+&([^&#]*&)*campaignId=[^&#]+",
+      "isUrlFilterCaseSensitive": true,
+      "domainType": "thirdParty",
+      "resourceTypes": ["sub_frame"]
+    }
   }
 ]

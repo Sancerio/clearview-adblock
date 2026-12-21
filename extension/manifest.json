@@ -3,7 +3,7 @@
   "minimum_chrome_version": "145",
   "name": "Clearview Ad Blocker",
   "short_name": "Clearview",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Block ad requests with local filters. Pause for individual sites and optionally hide leftover ad spaces.",
   "permissions": ["activeTab", "declarativeNetRequest", "scripting"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],

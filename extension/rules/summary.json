@@ -1,11 +1,11 @@
 {
   "source": "https://easylist.to/easylist/easylist.txt",
-  "version": "202612140615",
-  "revision": "c3fb660eaf7d72932d0947ab92752b24610aa9cb",
-  "sha256": "d448b37e52b70fb09932d8dfebc78be64f66bdf8f80f08683c4e871a2fbd40ea",
-  "blocks": 52211,
-  "exceptions": 537,
-  "domains": 49067,
+  "version": "202612210822",
+  "revision": "53f4143984cb70b6698aba985341ed4fb182946d",
+  "sha256": "4940743d9a95d8ec1b1ab582abc9a156c208c666b0b84a9cd1a16dcb884bd2f0",
+  "blocks": 54685,
+  "exceptions": 539,
+  "domains": 51532,
   "skipped": 3526,
-  "chromeRules": 3847
+  "chromeRules": 3863
 }

@@ -1,16 +1,16 @@
 # Clearview release checklist
 
-This is a preparation guide. Check off external steps only after they happen. Use the existing Chrome Web Store publisher account and create a **new item** for Clearview. Keep the Maps extension’s listing, item ID, reviews and package separate.
+Update the existing [Clearview Ad Blocker listing](https://chromewebstore.google.com/detail/ilafhmbokmfnccmbhmiaelgjamngcgen) in the Chrome Web Store publisher account. Verify item ID `ilafhmbokmfnccmbhmiaelgjamngcgen` before uploading. Keep other extensions’ listings and packages separate.
 
 ## 1. Validate the release
 
 - [ ] Finish the manual toolbar, permissions and publisher-site checks in [Contributing](../CONTRIBUTING.md).
-- [ ] Run `./package.sh` and `npm run test:store`. Compare the candidate with the release checksum. Rebuild and recheck if the tested files change.
-- [ ] Inspect the release files. For v1.0.1 use `output/release/clearview-adblock-v1.0.1.zip` for both the store and GitHub Releases. The root contains `manifest.json`. The nested portable ZIP is for unpacked installation only.
+- [ ] Run `npm run release:prepare` to refresh the snapshot, verify the package and test the extracted store ZIP. For an offline rebuild of the reviewed snapshot use `./package.sh` and `npm run test:store`. Compare the candidate with the release checksum. Rebuild and recheck if the tested files change.
+- [ ] Use the same versioned ZIP in `output/release/` for both the store and GitHub Releases. The root contains `manifest.json`. The nested portable ZIP is for unpacked installation only.
 
-## 2. Make the open source project available
+## 2. Update the open source project
 
-After approval, create the public repository **Sancerio/clearview-adblock** with default branch **main**. Enable Issues and private vulnerability reporting. Use the description below.
+Use the public repository **Sancerio/clearview-adblock** with default branch **main**. Keep Issues and private vulnerability reporting enabled.
 
 > Block ad requests in Chrome with local EasyList filters, per-site controls and optional ad space cleanup.
 
@@ -18,7 +18,7 @@ Suggested topics are `adblock`, `browser-extension`, `chrome-extension`, `easyli
 
 - [ ] Push the reviewed commit. Confirm the automated checks pass. Check the README demo and links in a signed-out browser.
 - [ ] Verify that all three proposed URLs below open publicly. Update every reference if the owner or repository name changes.
-- [ ] Draft a GitHub release tagged `v1.0.1` at the verified commit with [release notes](RELEASE.md), the versioned ZIP and its SHA-256 file.
+- [ ] Tag the verified commit with the manifest version prefixed by `v`. Prepare a GitHub release with [release notes](RELEASE.md), the versioned ZIP and its SHA-256 file.
 
 ## 3. Chrome Web Store listing
 
@@ -85,7 +85,7 @@ No login, subscription or credentials are needed. Use Chrome 145 or newer.
 
 ## 6. Review and share
 
-- [ ] Confirm the exact ZIP and permitted account details before submission. Choose manual publication after review for timing control. Monitor [the review status and publication window](https://developer.chrome.com/docs/webstore/publish).
+- [ ] Confirm the exact ZIP and permitted account details before submission. Verify the desired publication setting and check [the review status and publication window](https://developer.chrome.com/docs/webstore/publish).
 - [ ] After approval and publication, verify the signed-out store page, title, publisher, install flow and permission prompt. Disable any unpacked duplicate in the test profile.
-- [ ] Run `npm run store:link -- ACTUAL_CLEARVIEW_ITEM_ID` with the published ID. Review the README diff and check all three badge endpoints before pushing. Set the GitHub repository homepage to the verified store URL.
+- [ ] Verify the Chrome Web Store link in the README and the repository homepage. The version badge can lag publication.
 - [ ] Publish the GitHub release, confirm both downloads and the checksum, and share the Chrome Web Store URL.

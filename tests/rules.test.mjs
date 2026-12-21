@@ -3,18 +3,29 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { parseFilter, compile } from "../tools/compiler.mjs";
+import { buildSnapshot } from "../tools/snapshot.mjs";
 import { canonicalSites, cleanupStyle, coveringSite, siteFromUrl, pauseRule } from "../extension/sites.js";
 
 test("the snapshot exactly reproduces the shipped rules and metadata", () => {
   const source = readFileSync("sources/easylist.txt", "utf8");
-  const { rules, counts } = compile(source);
   const summary = JSON.parse(readFileSync("extension/rules/summary.json"));
+  const { rules, summary: counts } = buildSnapshot(source, summary);
   assert.deepEqual(JSON.parse(readFileSync("extension/rules/easylist.json")), rules);
   assert.equal(summary.sha256, createHash("sha256").update(source).digest("hex"));
-  for (const [k, v] of Object.entries(counts)) assert.equal(v, summary[k]);
+  assert.deepEqual(counts, summary);
   assert.ok(source.includes("! Version: " + summary.version));
   assert.ok(source.includes("! Commit: " + summary.revision));
   assert.ok(counts.blocks > 30000 && counts.chromeRules < 30000);
+});
+
+test("release refresh rejects incomplete, changed and older snapshots", () => {
+  const source = readFileSync("sources/easylist.txt", "utf8");
+  const previous = JSON.parse(readFileSync("extension/rules/summary.json"));
+  assert.throws(() => buildSnapshot(source.slice(0, -100), previous), /complete EasyList/);
+  assert.throws(() => buildSnapshot(source.replace("! Licence:", "! Changed:"), previous), /complete EasyList/);
+  assert.throws(() => buildSnapshot(source.replace(previous.version, "199901010000"), previous), /older/);
+  assert.throws(() => buildSnapshot(source.replace("! Homepage:", "! Changed:"), previous), /inconsistent/);
+  assert.throws(() => buildSnapshot(source, { ...previous, domains: previous.domains * 2 }), /counts/);
 });
 
 test("all filter actions stay below user pauses and leave main pages alone", () => {
@@ -27,7 +38,15 @@ test("all filter actions stay below user pauses and leave main pages alone", () 
       assert.ok(condition.excludedResourceTypes?.includes("main_frame") ||
         (condition.resourceTypes?.length && !condition.resourceTypes.includes("main_frame")));
       assert.ok(priority < pauseRule(["news.test"]).priority);
-      assert.ok(condition.urlFilter || condition.requestDomains?.length);
+      assert.ok(condition.urlFilter || condition.regexFilter || condition.requestDomains?.length);
+      if (condition.regexFilter) {
+        assert.equal(condition.urlFilter, undefined);
+        assert.equal(condition.domainType, "thirdParty");
+        assert.deepEqual(condition.resourceTypes, ["sub_frame"]);
+        assert.equal(condition.isUrlFilterCaseSensitive, true);
+        assert.equal(action.type, "block");
+        assert.equal(priority, 1);
+      }
     }
     assert.equal(new Set(rules.map(r => r.id)).size, rules.length);
   }

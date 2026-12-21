@@ -1,6 +1,6 @@
 {
   "name": "clearview-adblock",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Block ad requests locally in Chrome with per-site controls and optional ad space cleanup.",
   "type": "module",
@@ -9,6 +9,7 @@
   "engines": { "node": ">=22.12" },
   "scripts": {
     "build": "node tools/build.mjs",
+    "release:prepare": "node tools/build.mjs --refresh && npm run verify && npm run test:store",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "icons": "node tools/icons.mjs",
