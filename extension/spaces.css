@@ -12,16 +12,22 @@ div.mx-auto:has(
   ):is([src*="?targetDomain="], [src*="&targetDomain="])
 ),
 div.fixed.right-2.bottom-2:has(
-  > div.mx-auto:first-child > iframe:only-child[referrerpolicy="no-referrer"][scrolling="no"][width="300"][height="100"][src*=".shop/s1/"][src*="-4"]
+  > div.mx-auto:first-child > iframe:only-child[referrerpolicy="no-referrer"][scrolling="no"][width="300"][height="100"]:is(
+    [src*=".shop/s1/"], [src^="https://s."][src*="/s1/"]
+  )[src*="-4"]:is(:not([src*="?"]), [src*="?cv1="])
 ):has(> button:last-child:nth-child(2)),
 /* Remove the extra gutter only for this two-slot ad group. A recommendation
    or another sibling must keep its own layout, even when added later. */
 div.space-y-6.mb-6:has(
   > div.hidden.lg\:block:first-child:nth-last-child(2) > div.mx-auto:only-child
-  > iframe:only-child[referrerpolicy="no-referrer"][scrolling="no"][width="300"][height="250"][src*=".shop/s1/"][src*="-4"]
+  > iframe:only-child[referrerpolicy="no-referrer"][scrolling="no"][width="300"][height="250"]:is(
+    [src*=".shop/s1/"], [src^="https://s."][src*="/s1/"]
+  )[src*="-4"]:is(:not([src*="?"]), [src*="?cv1="])
 ):has(
   > div.hidden.lg\:block:last-child > div.mx-auto:only-child
-  > iframe:only-child[src^="https://creative."][src*="/widgets/v"][src*="/Universal?"][src*="campaignId="][src*="targetDomain="]
+  > iframe:only-child[src^="https://creative."][src*="/widgets/v"][src*="/Universal?"]:is(
+    [src*="?campaignId="], [src*="&campaignId="]
+  ):is([src*="?targetDomain="], [src*="&targetDomain="])
 ),
 div.fixed.right-2.bottom-2:has(> div > iframe[src^="https://jp.medialhot.shop/s1/"]),
 iframe[src^="https://jp.medialhot.shop/s1/"],
